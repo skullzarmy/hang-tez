@@ -1,6 +1,6 @@
-# <img src="https://raw.githubusercontent.com/skullzarmy/tezzera/main/docs/logo.svg" alt="Tezzera logo" width="40" height="40" align="absmiddle"> Tezzera
+# <img src="https://raw.githubusercontent.com/skullzarmy/hang-tez/main/docs/logo.svg" alt="Hang Tez logo" width="40" height="40" align="absmiddle"> Hang Tez
 
-[![Website](https://img.shields.io/badge/Website-skullzarmy.github.io%2Ftezzera-0d5bd9)](https://skullzarmy.github.io/tezzera/)
+[![Website](https://img.shields.io/badge/Website-skullzarmy.github.io%2Fhang--tez-0d5bd9)](https://skullzarmy.github.io/hang-tez/)
 [![Add the Tessera repository to your Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FMaxGramser%2Fhomeassistant_espscreen)
 
 Display Tezos FA2 and FA1.2 artwork from your wallets or favorite contracts on any Tessera screen, with smart sorting, random shuffle, a full-view detail card, and a standby gallery screensaver.
@@ -17,20 +17,20 @@ Display Tezos FA2 and FA1.2 artwork from your wallets or favorite contracts on a
 
 ## Content notice
 
-Anyone can send a token to a public Tezos wallet address, and Tezzera's wallet feed shows the newest tokens held by that address. Unsolicited spam or adult/NSFW imagery sent to a public wallet can therefore appear on a shared or living-room screen. The **Media filter** only checks file type (MIME type) — it does **not** moderate image content.
+Anyone can send a token to a public Tezos wallet address, and Hang Tez's wallet feed shows the newest tokens held by that address. Unsolicited spam or adult/NSFW imagery sent to a public wallet can therefore appear on a shared or living-room screen. The **Media filter** only checks file type (MIME type) — it does **not** moderate image content.
 
 For curated wall displays where you want full control over what appears, prefer **Collection contracts (`KT1`)** or a dedicated display wallet that you keep clean.
 
 ## Set up
 
-> New to Tessera? Follow the [beginner Home Assistant &amp; ~$30 4-inch screen setup guide](https://skullzarmy.github.io/tezzera/guide/) to flash your first display and install Tezzera from scratch.
+> New to Tessera? Follow the [beginner Home Assistant &amp; ~$30 4-inch screen setup guide](https://skullzarmy.github.io/hang-tez/guide/) to flash your first display and install Hang Tez from scratch.
 
 1. Install **Tessera** in Home Assistant if you haven't already:
    [![Open your Home Assistant instance and show the add add-on repository dialog for Tessera.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FMaxGramser%2Fhomeassistant_espscreen)
    [![Open your Home Assistant instance and show the Add-on Store.](https://my.home-assistant.io/badges/supervisor.svg)](https://my.home-assistant.io/redirect/supervisor/)
 2. Open the Tessera app in Home Assistant and go to **Plugins**.
-3. Choose **Add with a link** and enter `https://github.com/skullzarmy/tezzera`.
-4. Add **Tezzera** to your screen and build the firmware.
+3. Choose **Add with a link** and enter `https://github.com/skullzarmy/hang-tez`.
+4. Add **Hang Tez** to your screen and build the firmware.
 5. Open **Layout**, add the **Tezos Art** tile, and pick any size from `1x1` to **Full page**.
 6. In the tile inspector, add one or more Tezos **Wallet addresses** (`tz1`/`tz2`/`tz3`/`tz4`) and/or **Contract addresses** (`KT1`).
 7. Choose your **Sort order** (`Newest`, `Oldest`, `Random`, `Popular`, or `Title`), **Rotation interval** (`0` to pause for manual browsing), and **Media filter**.
@@ -41,7 +41,7 @@ For curated wall displays where you want full control over what appears, prefer 
 
 ## Media support and TZIP-21 resolution
 
-Tessera delivers static decoded frames to ESP32 displays today (live video and multi-frame GIF animation are not yet supported by Tessera's plugin picture API). Tezzera handles every Tezos media type honestly:
+Tessera delivers static decoded frames to ESP32 displays today (live video and multi-frame GIF animation are not yet supported by Tessera's plugin picture API). Hang Tez handles every Tezos media type honestly:
 
 - **Stills** (JPEG, PNG, WebP): displayed natively.
 - **GIFs**: displayed as frame 0, labeled as `GIF (frame 0)` in captions and details.
@@ -49,14 +49,14 @@ Tessera delivers static decoded frames to ESP32 displays today (live video and m
 
 Use the **Media filter** option (`All`, `Stills and GIFs`, or `Stills only`) per tile or screensaver to match your preference.
 
-Tezzera reads FA1.2/FA2 and TZIP-21 `formats[]` metadata (`mimeType`, `dimensions`, `fileSize`) from TzKT and requests the smallest sufficient HTTP 200 (no-redirect) rendition from `assets.objkt.media` (`thumb288` for compact slots or small natural dimensions, `thumb400` for larger tiles and cards), automatically falling back to the alternate tier if a rendition is unavailable.
+Hang Tez reads FA1.2/FA2 and TZIP-21 `formats[]` metadata (`mimeType`, `dimensions`, `fileSize`) from TzKT and requests the smallest sufficient HTTP 200 (no-redirect) rendition from `assets.objkt.media` (`thumb288` for compact slots or small natural dimensions, `thumb400` for larger tiles and cards), automatically falling back to the alternate tier if a rendition is unavailable.
 
 ## Controls and settings
 
 - **Tile taps**: on compact tiles, tapping anywhere opens **Artwork Details**. On larger tiles, tapping the left or right edge steps to the previous or next artwork, and tapping the center opens **Artwork Details**.
-- **Global settings** (Home Assistant entities and on-screen **Settings > Plugins > Tezzera**):
-  - **Pause rotation**: hold all active Tezzera tiles and screensavers on their current artwork.
-  - **Next artwork**: immediately advance every active Tezzera tile and screensaver.
+- **Global settings** (Home Assistant entities and on-screen **Settings > Plugins > Hang Tez**):
+  - **Pause rotation**: hold every Hang Tez tile and screensaver on its current artwork.
+  - **Next artwork**: move every Hang Tez tile and screensaver to the next artwork.
 
 ## Tested boards
 
@@ -68,7 +68,7 @@ Verified on physical Tessera hardware and on Tessera's native firmware preview b
 
 ## Privacy
 
-Tezzera makes read-only requests through the Tessera app to four public services:
+Hang Tez makes read-only requests through the Tessera app to four public services:
 
 - **`api.tzkt.io`**: queried for the public wallet or contract addresses you enter in tile or screensaver options to retrieve FA token metadata and TZIP-21 format records, and for fallback creator account aliases (`/v1/accounts/{address}`) when no domain name is found.
 - **`hacktez.com`**: queried read-only (`/api/v1/resolve/{address}`) for creator wallet-to-domain reverse resolution (Tezos Domains reverse record or primary `.hack.tez` domain).

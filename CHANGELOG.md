@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 - 2026-12-30
+- Tezzera is now Hang Tez, with the new plugin id `hang_tez`.
+- The Home Assistant controls are now `hang_tez_pause_rotation` and `hang_tez_next_artwork`.
+- The project moved to github.com/skullzarmy/hang-tez and skullzarmy.github.io/hang-tez.
+- Already running Tezzera? Add Hang Tez to your screen, set up your tiles again and rebuild the firmware.
+
 ## 0.5.0 - 2026-12-24
 - Added a clear **Content notice** in the README, plugin option hints, and docs site explaining that anyone can send tokens to a public wallet address (so spam or adult imagery can appear) and recommending curated `KT1` collection contracts for shared or living-room displays.
 - Compacted `Artwork` from 332 bytes to 212 bytes (dropped unused MIME/symbol buffers) and refactored tiles and savers to maintain a single `deck_` list instead of four separate lists.

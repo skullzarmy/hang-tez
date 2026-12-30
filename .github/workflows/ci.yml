@@ -13,8 +13,8 @@ jobs:
       - name: Compile and run domain model tests
         run: |
           g++ -std=c++17 -Wall -Wextra -Werror -fsanitize=address,undefined \
-            tests/test_tezzera_model.cpp -o /tmp/test_tezzera_model
-          /tmp/test_tezzera_model
+            tests/test_hang_tez_model.cpp -o /tmp/test_hang_tez_model
+          /tmp/test_hang_tez_model
 
   tessera-check:
     runs-on: ubuntu-latest

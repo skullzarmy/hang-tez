@@ -1,4 +1,4 @@
-#include "tezzera.h"
+#include "hang_tez.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -8,7 +8,7 @@
 
 #include "esphome/core/hal.h"
 
-namespace esphome::tezzera {
+namespace esphome::hang_tez {
 
 using tessera::Font;
 namespace ui = tessera::ui;
@@ -115,11 +115,11 @@ static bool merge_artwork_array(JsonArrayConst arr, ArtworkOrigin origin, MediaF
   return added;
 }
 
-static std::string artist_or_short(const Artwork &art, const TezzeraPlugin *plugin) {
+static std::string artist_or_short(const Artwork &art, const HangTezPlugin *plugin) {
   return plugin->resolve_artist_name(art);
 }
 
-static std::string subtitle_text(const Artwork &art, const TezzeraPlugin *plugin) {
+static std::string subtitle_text(const Artwork &art, const HangTezPlugin *plugin) {
   std::string out = artist_or_short(art, plugin);
   const char *badge = plugin->text(media_badge_key(art));
   if (badge && badge[0] && (art.is_aleatory || art.media_kind != MediaKind::STILL)) {
@@ -230,13 +230,13 @@ static bool rect_contains(int x, int y, int w, int h, int px, int py) {
 }
 
 // ============================================================================
-// TezzeraArtTile: 1x1 up to 4x4 and full-page Tezos art view
+// HangTezArtTile: 1x1 up to 4x4 and full-page Tezos art view
 // ============================================================================
-class TezzeraArtTile : public tessera::Tile {
+class HangTezArtTile : public tessera::Tile {
  public:
-  explicit TezzeraArtTile(TezzeraPlugin *plugin) : plugin_(plugin) {}
+  explicit HangTezArtTile(HangTezPlugin *plugin) : plugin_(plugin) {}
 
-  ~TezzeraArtTile() override {
+  ~HangTezArtTile() override {
     plugin_->detach_deck_source(this);
     plugin_->unsubscribe_profiles(this);
     plugin_->unsubscribe(this);
@@ -264,8 +264,8 @@ class TezzeraArtTile : public tessera::Tile {
     show_caption_ = c.options["caption"] | true;
     slide_ = std::string(c.options["transition"] | "slide") != "none";
 
-    plugin_->subscribe(this, &TezzeraArtTile::route_message);
-    plugin_->subscribe_profiles(this, &TezzeraArtTile::route_profile);
+    plugin_->subscribe(this, &HangTezArtTile::route_message);
+    plugin_->subscribe_profiles(this, &HangTezArtTile::route_profile);
 
     // Compact layout thresholds prevent clipping/overlaps on tiny CYD 1x1 cells.
     const int title_h = ui::line_height(Font::BODY);
@@ -459,11 +459,11 @@ class TezzeraArtTile : public tessera::Tile {
 
  private:
   static void route_message(void *owner, JsonObjectConst msg) {
-    static_cast<TezzeraArtTile *>(owner)->handle_message(msg);
+    static_cast<HangTezArtTile *>(owner)->handle_message(msg);
   }
 
   static void route_profile(void *owner, const char *address) {
-    static_cast<TezzeraArtTile *>(owner)->on_profile_resolved(address);
+    static_cast<HangTezArtTile *>(owner)->on_profile_resolved(address);
   }
 
   void on_profile_resolved(const char *address) {
@@ -475,7 +475,7 @@ class TezzeraArtTile : public tessera::Tile {
 
   static void sync_from_card(void *source, int index, uint32_t rng_state,
                              const tessera::List<Artwork> &items) {
-    auto *self = static_cast<TezzeraArtTile *>(source);
+    auto *self = static_cast<HangTezArtTile *>(source);
     self->rng_state_ = rng_state;
     self->deck_.clear();
     for (size_t i = 0; i < items.size(); ++i) self->deck_.push_back(items[i]);
@@ -624,7 +624,7 @@ class TezzeraArtTile : public tessera::Tile {
   void open_detail() {
     if (deck_.empty()) return;
     plugin_->set_deck(this, deck_, index_, sort_, rng_state_, cover_,
-                      &TezzeraArtTile::sync_from_card);
+                      &HangTezArtTile::sync_from_card);
     const std::string title =
         deck_[index_].title[0] ? std::string(deck_[index_].title) : plugin_->text("detail_title");
     tessera::open_card(plugin_->plugin_id(), "artwork", "", tile_index_, title);
@@ -708,7 +708,7 @@ class TezzeraArtTile : public tessera::Tile {
     }
   }
 
-  TezzeraPlugin *plugin_ = nullptr;
+  HangTezPlugin *plugin_ = nullptr;
   int width_ = 0;
   int height_ = 0;
   int tile_index_ = -1;
@@ -764,7 +764,7 @@ class TezzeraArtTile : public tessera::Tile {
 // ============================================================================
 class ArtworkDetailCard : public tessera::Card {
  public:
-  explicit ArtworkDetailCard(TezzeraPlugin *plugin) : plugin_(plugin) {}
+  explicit ArtworkDetailCard(HangTezPlugin *plugin) : plugin_(plugin) {}
 
   ~ArtworkDetailCard() override { plugin_->unsubscribe_profiles(this); }
 
@@ -993,7 +993,7 @@ class ArtworkDetailCard : public tessera::Card {
     }
   }
 
-  TezzeraPlugin *plugin_ = nullptr;
+  HangTezPlugin *plugin_ = nullptr;
   int width_ = 0;
   int height_ = 0;
   int pic_w_ = 0;
@@ -1016,15 +1016,15 @@ class ArtworkDetailCard : public tessera::Card {
 };
 
 // ============================================================================
-// TezzeraArtSaver: Unified standby art frame & native digital clock face
+// HangTezArtSaver: Unified standby art frame & native digital clock face
 // ============================================================================
-class TezzeraArtSaver : public tessera::Saver {
+class HangTezArtSaver : public tessera::Saver {
  public:
   static constexpr size_t kMaxClockRowItems = 4;
 
-  explicit TezzeraArtSaver(TezzeraPlugin *plugin) : plugin_(plugin) {}
+  explicit HangTezArtSaver(HangTezPlugin *plugin) : plugin_(plugin) {}
 
-  ~TezzeraArtSaver() override {
+  ~HangTezArtSaver() override {
     plugin_->unsubscribe_profiles(this);
     plugin_->unsubscribe(this);
   }
@@ -1055,8 +1055,8 @@ class TezzeraArtSaver : public tessera::Saver {
     show_seconds_ = c.options["clock_seconds"] | false;
     scrim_ = parse_clock_scrim(c.options["clock_scrim"] | "medium");
 
-    plugin_->subscribe(this, &TezzeraArtSaver::route_message);
-    plugin_->subscribe_profiles(this, &TezzeraArtSaver::route_profile);
+    plugin_->subscribe(this, &HangTezArtSaver::route_message);
+    plugin_->subscribe_profiles(this, &HangTezArtSaver::route_profile);
 
     const int pad = ui::px(12);
     const int btn_size = std::max(ui::mm(10), ui::px(44));
@@ -1268,11 +1268,11 @@ class TezzeraArtSaver : public tessera::Saver {
 
  private:
   static void route_message(void *owner, JsonObjectConst msg) {
-    static_cast<TezzeraArtSaver *>(owner)->handle_message(msg);
+    static_cast<HangTezArtSaver *>(owner)->handle_message(msg);
   }
 
   static void route_profile(void *owner, const char *address) {
-    static_cast<TezzeraArtSaver *>(owner)->on_profile_resolved(address);
+    static_cast<HangTezArtSaver *>(owner)->on_profile_resolved(address);
   }
 
   void on_profile_resolved(const char *address) {
@@ -1767,7 +1767,7 @@ class TezzeraArtSaver : public tessera::Saver {
     }
   }
 
-  TezzeraPlugin *plugin_ = nullptr;
+  HangTezPlugin *plugin_ = nullptr;
   tessera::SaverStep step_ = tessera::SaverStep::OWN;
   int width_ = 0;
   int height_ = 0;
@@ -1836,21 +1836,21 @@ class TezzeraArtSaver : public tessera::Saver {
 };
 
 // ============================================================================
-// TezzeraPlugin
+// HangTezPlugin
 // ============================================================================
-void TezzeraPlugin::setup() {
+void HangTezPlugin::setup() {
 #ifdef USE_BUTTON
   if (next_button_) {
     next_button_->add_on_press_callback([this]() { this->trigger_next(); });
   }
 #endif
-  add_tile("art", [this]() { return new TezzeraArtTile(this); });
+  add_tile("art", [this]() { return new HangTezArtTile(this); });
   add_card("artwork", [this]() { return new ArtworkDetailCard(this); }, true);
-  add_saver("gallery", tessera::SaverStep::OWN, [this]() { return new TezzeraArtSaver(this); });
-  add_saver("clock", tessera::SaverStep::CLOCK, [this]() { return new TezzeraArtSaver(this); });
+  add_saver("gallery", tessera::SaverStep::OWN, [this]() { return new HangTezArtSaver(this); });
+  add_saver("clock", tessera::SaverStep::CLOCK, [this]() { return new HangTezArtSaver(this); });
 }
 
-bool TezzeraPlugin::paused() const {
+bool HangTezPlugin::paused() const {
 #ifdef USE_SWITCH
   return pause_switch_ ? pause_switch_->state : false;
 #else
@@ -1858,7 +1858,7 @@ bool TezzeraPlugin::paused() const {
 #endif
 }
 
-void TezzeraPlugin::set_paused(bool on) {
+void HangTezPlugin::set_paused(bool on) {
 #ifdef USE_SWITCH
   if (!pause_switch_) return;
   if (on) pause_switch_->turn_on();
@@ -1868,12 +1868,12 @@ void TezzeraPlugin::set_paused(bool on) {
 #endif
 }
 
-void TezzeraPlugin::trigger_next() {
+void HangTezPlugin::trigger_next() {
   ++advance_nonce_;
   tessera::refresh();
 }
 
-bool TezzeraPlugin::settings(tessera::SettingsPage &page) {
+bool HangTezPlugin::settings(tessera::SettingsPage &page) {
   page.icon = "\U000F03D8";
   page.toggle(
       text("setting_pause"),
@@ -1894,7 +1894,7 @@ bool TezzeraPlugin::settings(tessera::SettingsPage &page) {
   return true;
 }
 
-void TezzeraPlugin::subscribe(void *owner, void (*on_msg)(void *owner, JsonObjectConst msg)) {
+void HangTezPlugin::subscribe(void *owner, void (*on_msg)(void *owner, JsonObjectConst msg)) {
   if (!owner || !on_msg) return;
   for (size_t i = 0; i < subscribers_.size(); ++i) {
     if (subscribers_[i].owner == owner) {
@@ -1905,7 +1905,7 @@ void TezzeraPlugin::subscribe(void *owner, void (*on_msg)(void *owner, JsonObjec
   subscribers_.push_back({owner, on_msg});
 }
 
-void TezzeraPlugin::unsubscribe(void *owner) {
+void HangTezPlugin::unsubscribe(void *owner) {
   for (size_t i = 0; i < subscribers_.size();) {
     if (subscribers_[i].owner == owner) {
       subscribers_.erase(subscribers_.begin() + static_cast<ptrdiff_t>(i));
@@ -1922,7 +1922,7 @@ void TezzeraPlugin::unsubscribe(void *owner) {
   }
 }
 
-void TezzeraPlugin::track_request(void *owner, uint32_t req_id) {
+void HangTezPlugin::track_request(void *owner, uint32_t req_id) {
   if (!owner || !req_id) return;
   if (pending_.size() >= 32) {
     pending_.erase(pending_.begin());
@@ -1930,7 +1930,7 @@ void TezzeraPlugin::track_request(void *owner, uint32_t req_id) {
   pending_.push_back({req_id, owner});
 }
 
-void TezzeraPlugin::subscribe_profiles(void *owner,
+void HangTezPlugin::subscribe_profiles(void *owner,
                                        void (*on_profile)(void *owner, const char *address)) {
   if (!owner || !on_profile) return;
   for (size_t i = 0; i < profile_subscribers_.size(); ++i) {
@@ -1942,7 +1942,7 @@ void TezzeraPlugin::subscribe_profiles(void *owner,
   profile_subscribers_.push_back({owner, on_profile});
 }
 
-void TezzeraPlugin::unsubscribe_profiles(void *owner) {
+void HangTezPlugin::unsubscribe_profiles(void *owner) {
   for (size_t i = 0; i < profile_subscribers_.size();) {
     if (profile_subscribers_[i].owner == owner) {
       profile_subscribers_.erase(profile_subscribers_.begin() + static_cast<ptrdiff_t>(i));
@@ -1952,7 +1952,7 @@ void TezzeraPlugin::unsubscribe_profiles(void *owner) {
   }
 }
 
-const WalletProfile *TezzeraPlugin::find_profile(const char *address) const {
+const WalletProfile *HangTezPlugin::find_profile(const char *address) const {
   if (!address || !address[0]) return nullptr;
   for (size_t i = 0; i < profiles_.size(); ++i) {
     if (std::strcmp(profiles_[i].address, address) == 0) {
@@ -1962,15 +1962,15 @@ const WalletProfile *TezzeraPlugin::find_profile(const char *address) const {
   return nullptr;
 }
 
-std::string TezzeraPlugin::resolve_artist_name(const Artwork &art) const {
+std::string HangTezPlugin::resolve_artist_name(const Artwork &art) const {
   return format_artist_name(art, find_profile(art.creator), text("unknown_artist"));
 }
 
-void TezzeraPlugin::on_interval(uint32_t now_ms) {
+void HangTezPlugin::on_interval(uint32_t now_ms) {
   prune_stale_profile_requests(now_ms);
 }
 
-void TezzeraPlugin::prune_stale_profile_requests(uint32_t now_ms) {
+void HangTezPlugin::prune_stale_profile_requests(uint32_t now_ms) {
   for (size_t i = 0; i < pending_profiles_.size();) {
     if (!request_timed_out(pending_profiles_[i].sent_ms, now_ms, kProfileReqTimeoutMs)) {
       ++i;
@@ -1998,7 +1998,7 @@ void TezzeraPlugin::prune_stale_profile_requests(uint32_t now_ms) {
   }
 }
 
-void TezzeraPlugin::ensure_profile(const char *address) {
+void HangTezPlugin::ensure_profile(const char *address) {
   if (classify_address(address) != AddressKind::WALLET) return;
   const uint32_t now = esphome::millis();
   prune_stale_profile_requests(now);
@@ -2068,7 +2068,7 @@ void TezzeraPlugin::ensure_profile(const char *address) {
   }
 }
 
-void TezzeraPlugin::on_message(JsonObjectConst message) {
+void HangTezPlugin::on_message(JsonObjectConst message) {
   const uint32_t re = message["re"] | 0U;
   if (!re) return;
 
@@ -2148,7 +2148,7 @@ void TezzeraPlugin::on_message(JsonObjectConst message) {
   }
 }
 
-void TezzeraPlugin::set_deck(void *source, const tessera::List<Artwork> &items, int index,
+void HangTezPlugin::set_deck(void *source, const tessera::List<Artwork> &items, int index,
                              SortMethod sort, uint32_t rng_state, bool cover,
                              void (*on_sync)(void *source, int index, uint32_t rng_state,
                                              const tessera::List<Artwork> &items)) {
@@ -2163,11 +2163,11 @@ void TezzeraPlugin::set_deck(void *source, const tessera::List<Artwork> &items, 
   deck_.valid = !deck_.items.empty();
 }
 
-void TezzeraPlugin::detach_deck_source(void *source) {
+void HangTezPlugin::detach_deck_source(void *source) {
   if (deck_.source == source) {
     deck_.source = nullptr;
     deck_.on_sync = nullptr;
   }
 }
 
-}  // namespace esphome::tezzera
+}  // namespace esphome::hang_tez

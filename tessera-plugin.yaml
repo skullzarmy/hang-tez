@@ -1,5 +1,5 @@
-id: tezzera
-version: 0.5.0
+id: hang_tez
+version: 0.6.0
 api: "0.31"
 icon: palette
 maintainer: skullzarmy
@@ -14,7 +14,7 @@ flash_kb: 24
 permissions:
   network: [api.tzkt.io, assets.objkt.media, hacktez.com, aleatory.art]
 attributes: [cloud]
-privacy: https://github.com/skullzarmy/tezzera#privacy
+privacy: https://github.com/skullzarmy/hang-tez#privacy
 
 settings:
   - { key: pause_rotation, label: setting_pause, hint: setting_pause_hint }

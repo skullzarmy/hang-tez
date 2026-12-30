@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://skullzarmy.github.io/tezzera/sitemap.xml
+Sitemap: https://skullzarmy.github.io/hang-tez/sitemap.xml

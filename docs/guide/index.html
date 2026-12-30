@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Step-by-step beginner guide to building a ~$30 Tezos art display with Home Assistant, a 4-inch ESP32-S3 touchscreen, Tessera Screen Manager, and Tezzera.">
-  <link rel="canonical" href="https://skullzarmy.github.io/tezzera/guide/">
+  <meta name="description" content="Step-by-step beginner guide to building a ~$30 Tezos art display with Home Assistant, a 4-inch ESP32-S3 touchscreen, Tessera Screen Manager, and Hang Tez.">
+  <link rel="canonical" href="https://skullzarmy.github.io/hang-tez/guide/">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Tezzera">
+  <meta property="og:site_name" content="Hang Tez">
   <meta property="og:title" content="How to Build a $30 Tezos Art Display with Home Assistant &amp; Tessera">
   <meta property="og:description" content="Already run Home Assistant? Learn how to buy, flash, and set up your first 4-inch ESP32 Tessera screen for Tezos FA2 and FA1.2 artwork in about 20 minutes.">
-  <meta property="og:url" content="https://skullzarmy.github.io/tezzera/guide/">
-  <meta property="og:image" content="https://skullzarmy.github.io/tezzera/store.png">
+  <meta property="og:url" content="https://skullzarmy.github.io/hang-tez/guide/">
+  <meta property="og:image" content="https://skullzarmy.github.io/hang-tez/store.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Build a $30 Tezos Art Display with Home Assistant &amp; Tessera">
-  <meta name="twitter:description" content="Beginner guide: set up your first 4-inch ESP32-S3 Tessera screen from Home Assistant and display Tezos artwork with Tezzera.">
-  <meta name="twitter:image" content="https://skullzarmy.github.io/tezzera/store.png">
-  <title>How to Build a $30 Tezos Art Display with Home Assistant &amp; Tessera | Tezzera Guide</title>
+  <meta name="twitter:description" content="Beginner guide: set up your first 4-inch ESP32-S3 Tessera screen from Home Assistant and display Tezos artwork with Hang Tez.">
+  <meta name="twitter:image" content="https://skullzarmy.github.io/hang-tez/store.png">
+  <title>How to Build a $30 Tezos Art Display with Home Assistant &amp; Tessera | Hang Tez Guide</title>
   <link rel="icon" type="image/svg+xml" href="../logo.svg">
   <link rel="stylesheet" href="../styles.css">
   <script src="../app.js" defer></script>
@@ -25,8 +25,8 @@
     "@context": "https://schema.org",
     "@type": "HowTo",
     "name": "How to Set Up Your First Tessera Screen for Tezos Art (Starting from Home Assistant)",
-    "description": "A beginner-friendly guide to adding a 4-inch ESP32-S3 touchscreen (Guition ESP32-S3-4848S040) to an existing Home Assistant OS setup with Tessera Screen Manager and displaying Tezos FA2/FA1.2 artwork using Tezzera.",
-    "image": "https://skullzarmy.github.io/tezzera/store.png",
+    "description": "A beginner-friendly guide to adding a 4-inch ESP32-S3 touchscreen (Guition ESP32-S3-4848S040) to an existing Home Assistant OS setup with Tessera Screen Manager and displaying Tezos FA2/FA1.2 artwork using Hang Tez.",
+    "image": "https://skullzarmy.github.io/hang-tez/store.png",
     "totalTime": "PT20M",
     "estimatedCost": {
       "@type": "MonetaryAmount",
@@ -55,7 +55,7 @@
       },
       {
         "@type": "HowToTool",
-        "name": "Tezzera plugin for Tessera"
+        "name": "Hang Tez plugin for Tessera"
       }
     ],
     "step": [
@@ -64,35 +64,35 @@
         "position": 1,
         "name": "Install Tessera Screen Manager in Home Assistant",
         "text": "Add the Tessera repository (MaxGramser/homeassistant_espscreen) to the Home Assistant Add-on Store, install Tessera Screen Manager, enable Start on boot and Show in sidebar, start the add-on, and open Tessera from the sidebar.",
-        "url": "https://skullzarmy.github.io/tezzera/guide/#step-1"
+        "url": "https://skullzarmy.github.io/hang-tez/guide/#step-1"
       },
       {
         "@type": "HowToStep",
         "position": 2,
         "name": "Flash your first 4-inch screen over USB",
         "text": "In Tessera, click + beside Screens, choose Guition 4 inch (ESP32-S3-4848S040), name the screen, enter your 2.4 GHz Wi-Fi credentials, connect the screen with a USB data cable to your Home Assistant host or your computer (Web Serial over HTTPS), and let Tessera build, flash, join Wi-Fi, and add it to Home Assistant.",
-        "url": "https://skullzarmy.github.io/tezzera/guide/#step-2"
+        "url": "https://skullzarmy.github.io/hang-tez/guide/#step-2"
       },
       {
         "@type": "HowToStep",
         "position": 3,
-        "name": "Install the Tezzera plugin",
-        "text": "Open Plugins -> Add with a link in Tessera, paste https://github.com/skullzarmy/tezzera, add Tezzera to your 4-inch screen, and trigger the wireless OTA rebuild.",
-        "url": "https://skullzarmy.github.io/tezzera/guide/#step-3"
+        "name": "Install the Hang Tez plugin",
+        "text": "Open Plugins -> Add with a link in Tessera, paste https://github.com/skullzarmy/hang-tez, add Hang Tez to your 4-inch screen, and trigger the wireless OTA rebuild.",
+        "url": "https://skullzarmy.github.io/hang-tez/guide/#step-3"
       },
       {
         "@type": "HowToStep",
         "position": 4,
         "name": "Pick your Tezos wallets or contracts and layout",
         "text": "Open Layout, place the Tezos Art tile (1x1 up to Full page), enter up to 8 tz1-tz4 wallet addresses and/or 8 KT1 contract addresses, pick sort order, interval, media filter, and framing, then click Save & send.",
-        "url": "https://skullzarmy.github.io/tezzera/guide/#step-4"
+        "url": "https://skullzarmy.github.io/hang-tez/guide/#step-4"
       },
       {
         "@type": "HowToStep",
         "position": 5,
         "name": "Turn on the standby gallery and Home Assistant automations",
         "text": "In screen Settings -> Screensaver, enable Show in standby. Choose Tezos Art Clock under Clock -> Face to keep your temperature sensor and Home Assistant entities over rotating Tezos art, or add Tezos Gallery from plugins for an art-first frame with the optional digital clock overlay. Optionally open the ESPHome integration in Home Assistant to automate the Pause rotation switch and Next artwork button.",
-        "url": "https://skullzarmy.github.io/tezzera/guide/#step-5"
+        "url": "https://skullzarmy.github.io/hang-tez/guide/#step-5"
       }
     ]
   }
@@ -107,7 +107,7 @@
         "name": "Do I need to install ESPHome or write YAML first?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Tessera Screen Manager bundles its own ESPHome toolchain directly inside the Home Assistant add-on. You do not need the ESPHome Device Builder add-on, MQTT, blueprints, or long-lived access tokens to set up your screen or use Tezzera."
+          "text": "No. Tessera Screen Manager bundles its own ESPHome toolchain directly inside the Home Assistant add-on. You do not need the ESPHome Device Builder add-on, MQTT, blueprints, or long-lived access tokens to set up your screen or use Hang Tez."
         }
       },
       {
@@ -115,7 +115,7 @@
         "name": "Which variant of the 4-inch ESP32 screen should I pick, and what about the wallbox relays?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Any Guition ESP32-S3-4848S040 variant runs the full Tessera and Tezzera stack because they share the same 480x480 ST7701S display, GT911 touch controller, and PSRAM. Pick a relay version only if you plan to wire it into a wall switch box—Tessera leaves optional relays unused by default unless you configure them via Override YAML—or choose a lower-cost non-relay or enclosure option for a desk or shelf art frame. Important: some models do not include built-in USB access for flashing, so make sure you pick a variant with a USB port or order the matching USB downloader attachment sold with it."
+          "text": "Any Guition ESP32-S3-4848S040 variant runs the full Tessera and Hang Tez stack because they share the same 480x480 ST7701S display, GT911 touch controller, and PSRAM. Pick a relay version only if you plan to wire it into a wall switch box—Tessera leaves optional relays unused by default unless you configure them via Override YAML—or choose a lower-cost non-relay or enclosure option for a desk or shelf art frame. Important: some models do not include built-in USB access for flashing, so make sure you pick a variant with a USB port or order the matching USB downloader attachment sold with it."
         }
       },
       {
@@ -144,7 +144,7 @@
       },
       {
         "@type": "Question",
-        "name": "How does Tezzera handle animated GIFs, videos, and interactive Tezos NFTs?",
+        "name": "How does Hang Tez handle animated GIFs, videos, and interactive Tezos NFTs?",
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Tessera currently sends static decoded frames to ESP32 displays; live video and multi-frame GIF animation are not yet part of the plugin picture API. Stills (JPEG, PNG, WebP) render natively, GIFs display frame 0 (labeled GIF (frame 0)), and video or interactive tokens display their still preview image (labeled Video preview or Interactive preview). You can set each tile or screensaver to All, Stills and GIFs, or Stills only."
@@ -161,9 +161,9 @@
       <div class="brand-group">
         <a class="brand" href="../">
           <img class="brand-logo" src="../logo.svg" alt="" width="30" height="30" aria-hidden="true">
-          <span class="brand-name">Tezzera</span>
+          <span class="brand-name">Hang Tez</span>
         </a>
-        <span class="version-pill">v0.5.0</span>
+        <span class="version-pill">v0.6.0</span>
       </div>
       <nav class="site-nav" aria-label="Primary">
         <button
@@ -182,7 +182,7 @@
           <li><a href="./" aria-current="page">Setup Guide</a></li>
           <li><a href="../#install">Install</a></li>
           <li><a href="../#gallery">Gallery</a></li>
-          <li><a href="https://github.com/skullzarmy/tezzera" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/skullzarmy/hang-tez" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
       </nav>
     </div>
@@ -193,7 +193,7 @@
       <header class="guide-hero">
         <div class="container">
           <nav class="guide-breadcrumb" aria-label="Breadcrumb">
-            <a href="../">Tezzera</a>
+            <a href="../">Hang Tez</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">Setup Guide</span>
           </nav>
@@ -206,7 +206,7 @@
           </p>
           <p class="guide-explainer">
             <strong>What is Tessera?</strong> Tessera is a Home Assistant add-on that flashes and manages affordable ESP32
-            touchscreens as customizable smart-home panels and digital frames. <strong>Tezzera</strong> is a plugin you add
+            touchscreens as customizable smart-home panels and digital frames. <strong>Hang Tez</strong> is a plugin you add
             inside Tessera to showcase artwork from any public Tezos wallet or collection contract, complete with smart
             sorting, detail cards, and a standby gallery screensaver.
           </p>
@@ -214,12 +214,12 @@
           <figure class="hero-media guide-hero-media">
             <img
               src="../store.png"
-              alt="Tezzera running on a 10-inch panel, a 4-inch square Guition ESP32-S3 display showing Artwork Details, and a 2.8-inch CYD metadata placard"
+              alt="Hang Tez running on a 10-inch panel, a 4-inch square Guition ESP32-S3 display showing Artwork Details, and a 2.8-inch CYD metadata placard"
               width="1280"
               height="720"
               fetchpriority="high">
             <figcaption>
-              Tezzera adapts automatically across Tessera hardware—from the recommended 4-inch square ESP32-S3
+              Hang Tez adapts automatically across Tessera hardware—from the recommended 4-inch square ESP32-S3
               touchscreen (center) to 10-inch landscape panels and compact 2.8-inch placard displays.
             </figcaption>
           </figure>
@@ -234,7 +234,7 @@
               <li><a href="#what-you-need">What you need (~$30)</a></li>
               <li><a href="#step-1">1. Install Tessera</a></li>
               <li><a href="#step-2">2. Flash your 4″ screen</a></li>
-              <li><a href="#step-3">3. Install Tezzera</a></li>
+              <li><a href="#step-3">3. Install Hang Tez</a></li>
               <li><a href="#step-4">4. Add wallets &amp; layout</a></li>
               <li><a href="#step-5">5. Standby &amp; automations</a></li>
               <li><a href="#faq">FAQ &amp; troubleshooting</a></li>
@@ -258,7 +258,7 @@
               </div>
               <p>
                 A crisp 4-inch square IPS capacitive touchscreen powered by an ESP32-S3 that runs the entire Tessera
-                and Tezzera stack—including full-color artwork tiles, uncropped Artwork Details cards, and the dark
+                and Hang Tez stack—including full-color artwork tiles, uncropped Artwork Details cards, and the dark
                 standby gallery screensaver. Listings offer <strong>variable hardware options</strong> (such as optional
                 wallbox relay modules and enclosure/mount variants depending on whether you want a desk frame or an
                 in-wall smart switch), starting around <strong>$30 USD</strong>.
@@ -372,21 +372,21 @@
           </section>
 
           <section id="step-3" class="guide-section">
-            <h2>Step 3: Install the Tezzera plugin</h2>
+            <h2>Step 3: Install the Hang Tez plugin</h2>
             <p>
-              Now that your 4-inch screen is online and paired with Home Assistant, install Tezzera wirelessly from
+              Now that your 4-inch screen is online and paired with Home Assistant, install Hang Tez wirelessly from
               inside Tessera:
             </p>
 
             <ol class="prose-steps">
               <li>In Tessera, open <strong>Plugins</strong> and select <strong>Add with a link</strong>.</li>
-              <li>Paste the Tezzera repository URL below:</li>
+              <li>Paste the Hang Tez repository URL below:</li>
             </ol>
 
             <div class="copy-row guide-copy-row">
-              <code id="guide-repo-url">https://github.com/skullzarmy/tezzera</code>
+              <code id="guide-repo-url">https://github.com/skullzarmy/hang-tez</code>
               <span class="copy">
-                <button type="button" class="copy-button" command="--copy" commandfor="guide-repo-url" aria-label="Copy Tezzera repository URL">
+                <button type="button" class="copy-button" command="--copy" commandfor="guide-repo-url" aria-label="Copy Hang Tez repository URL">
                   <svg class="icon-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                     <path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/>
                   </svg>
@@ -399,7 +399,7 @@
             </div>
 
             <ol class="prose-steps" start="3">
-              <li>Add <strong>Tezzera</strong> to your 4-inch screen.</li>
+              <li>Add <strong>Hang Tez</strong> to your 4-inch screen.</li>
               <li>Run the <strong>OTA rebuild</strong>. Tessera compiles the plugin, uploads it over Wi-Fi, and reboots your screen automatically—no USB cable required.</li>
             </ol>
           </section>
@@ -407,7 +407,7 @@
           <section id="step-4" class="guide-section">
             <h2>Step 4: Add your Tezos wallets or contracts &amp; customize layout</h2>
             <p>
-              With Tezzera installed on the screen, you can build a dedicated full-screen art frame or mix artwork tiles
+              With Hang Tez installed on the screen, you can build a dedicated full-screen art frame or mix artwork tiles
               alongside your lights, weather, and sensors:
             </p>
 
@@ -468,7 +468,7 @@
 
             <h3>Automate playback from Home Assistant</h3>
             <p>
-              Tezzera exposes two global entities through Home Assistant's ESPHome integration: a
+              Hang Tez exposes two global entities through Home Assistant's ESPHome integration: a
               <strong>Pause rotation</strong> switch and a <strong>Next artwork</strong> button. Open them directly to
               wire up morning gallery refreshes, movie-mode pauses, or physical Zigbee scene buttons:
             </p>
@@ -498,7 +498,7 @@
                 <p>
                   No. Tessera Screen Manager bundles its own ESPHome toolchain directly inside the Home Assistant add-on.
                   You do not need the ESPHome Device Builder add-on, MQTT, blueprints, or long-lived access tokens to set
-                  up your screen or use Tezzera.
+                  up your screen or use Hang Tez.
                 </p>
               </div>
             </details>
@@ -507,7 +507,7 @@
               <summary>Which variant of the 4-inch ESP32 screen should I pick, and what about the wallbox relays?</summary>
               <div class="accordion-body">
                 <p>
-                  Any Guition <code>ESP32-S3-4848S040</code> variant runs the full Tessera and Tezzera stack because they
+                  Any Guition <code>ESP32-S3-4848S040</code> variant runs the full Tessera and Hang Tez stack because they
                   share the same 480×480 ST7701S display, GT911 touch controller, and PSRAM. Pick a relay version only if
                   you plan to wire it into a wall switch box—Tessera leaves optional relays unused by default unless you
                   configure them via Override YAML—or choose a lower-cost non-relay or enclosure option for a desk or
@@ -555,7 +555,7 @@
             </details>
 
             <details>
-              <summary>How does Tezzera handle animated GIFs, videos, and interactive Tezos NFTs?</summary>
+              <summary>How does Hang Tez handle animated GIFs, videos, and interactive Tezos NFTs?</summary>
               <div class="accordion-body">
                 <p>
                   Tessera currently sends static decoded frames to ESP32 displays; live video and multi-frame GIF
@@ -572,8 +572,8 @@
             <h2>Next steps</h2>
             <p>
               Explore technical specs, privacy notes, and the full sample gallery back on the
-              <a href="../">Tezzera overview page</a>, or report hardware notes and ideas on
-              <a href="https://github.com/skullzarmy/tezzera/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
+              <a href="../">Hang Tez overview page</a>, or report hardware notes and ideas on
+              <a href="https://github.com/skullzarmy/hang-tez/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
             </p>
           </section>
         </div>
@@ -583,11 +583,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Tezzera · MIT License · Copyright © 2026 <a href="https://github.com/skullzarmy" target="_blank" rel="noopener noreferrer">skullzarmy</a></p>
+      <p>Hang Tez · MIT License · Copyright © 2026 <a href="https://github.com/skullzarmy" target="_blank" rel="noopener noreferrer">skullzarmy</a></p>
       <nav class="footer-nav" aria-label="Footer">
         <a href="../">Overview</a>
-        <a href="https://github.com/skullzarmy/tezzera/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
-        <a href="https://github.com/skullzarmy/tezzera/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/skullzarmy/hang-tez/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+        <a href="https://github.com/skullzarmy/hang-tez/issues" target="_blank" rel="noopener noreferrer">Issues</a>
         <a href="https://github.com/MaxGramser/tessera-plugins" target="_blank" rel="noopener noreferrer">Tessera Plugins</a>
       </nav>
     </div>

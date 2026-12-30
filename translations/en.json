@@ -38,8 +38,8 @@
     "empty_collection": "No artworks found"
   },
   "app": {
-    "name": "Tezzera",
-    "summary": "Display Tezos FA artwork from wallets or contracts with smart sorting and standby gallery.",
+    "name": "Hang Tez",
+    "summary": "Hang your Tezos art on the wall, from any wallet or collection, with a standby gallery and clock.",
     "tile_name": "Tezos Art",
     "tile_example": "Curated FA2 and FA1.2 art frame",
     "card_name": "Artwork Details",
@@ -48,9 +48,9 @@
     "saver_clock_name": "Tezos Art Clock",
     "saver_clock_example": "Standard digital clock with temperature and entities over Tezos art",
     "setting_pause": "Pause rotation",
-    "setting_pause_hint": "Temporarily hold all Tezzera tiles and screensavers on the current artwork.",
+    "setting_pause_hint": "Hold every Hang Tez tile and screensaver on its current artwork.",
     "setting_next": "Next artwork",
-    "setting_next_hint": "Immediately advance every active Tezzera tile and screensaver.",
+    "setting_next_hint": "Move every Hang Tez tile and screensaver to the next artwork.",
     "opt_wallets": "Wallet addresses",
     "opt_wallets_hint": "One or more public Tezos wallets (tz1-tz4). Anyone can send tokens to a public wallet, so spam or adult images may appear; use KT1 collection contracts for curated wall displays.",
     "opt_contracts": "Contract addresses",
