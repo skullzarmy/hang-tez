@@ -8,12 +8,12 @@ DEPENDENCIES = ["smart_display"]
 CONF_PAUSE_SWITCH = "pause_switch"
 CONF_NEXT_BUTTON = "next_button"
 
-tezzera_ns = cg.esphome_ns.namespace("tezzera")
-TezzeraPlugin = tezzera_ns.class_("TezzeraPlugin", cg.Component)
+hang_tez_ns = cg.esphome_ns.namespace("hang_tez")
+HangTezPlugin = hang_tez_ns.class_("HangTezPlugin", cg.Component)
 
 CONFIG_SCHEMA = cv.Schema(
     {
-        cv.GenerateID(): cv.declare_id(TezzeraPlugin),
+        cv.GenerateID(): cv.declare_id(HangTezPlugin),
         cv.Optional(CONF_PAUSE_SWITCH): cv.use_id(switch.Switch),
         cv.Optional(CONF_NEXT_BUTTON): cv.use_id(button.Button),
     }

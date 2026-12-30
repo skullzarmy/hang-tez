@@ -9,7 +9,7 @@
 #include <cstring>
 #include <string>
 
-namespace esphome::tezzera {
+namespace esphome::hang_tez {
 
 enum class AddressKind : uint8_t { INVALID = 0, WALLET = 1, CONTRACT = 2 };
 
@@ -764,4 +764,4 @@ inline bool profile_is_stale(const WalletProfile &profile, uint32_t now_ms, uint
   return profile.updated_ms != 0 && static_cast<uint32_t>(now_ms - profile.updated_ms) >= ttl_ms;
 }
 
-}  // namespace esphome::tezzera
+}  // namespace esphome::hang_tez

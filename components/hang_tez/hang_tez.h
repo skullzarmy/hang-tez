@@ -5,7 +5,7 @@
 
 #include "esphome/core/component.h"
 #include "esphome/components/smart_display/plugin_api.h"
-#include "tezzera_model.h"
+#include "hang_tez_model.h"
 
 #ifdef USE_SWITCH
 #include "esphome/components/switch/switch.h"
@@ -14,7 +14,7 @@
 #include "esphome/components/button/button.h"
 #endif
 
-namespace esphome::tezzera {
+namespace esphome::hang_tez {
 
 struct FetchSubscriber {
   void *owner = nullptr;
@@ -44,7 +44,7 @@ struct ActiveDeck {
   void (*on_sync)(void *source, int index, uint32_t rng_state, const tessera::List<Artwork> &items) = nullptr;
 };
 
-class TezzeraPlugin : public Component, public tessera::Plugin {
+class HangTezPlugin : public Component, public tessera::Plugin {
  public:
   void setup() override;
   float get_setup_priority() const override { return setup_priority::DATA; }
@@ -107,4 +107,4 @@ class TezzeraPlugin : public Component, public tessera::Plugin {
   ActiveDeck deck_;
 };
 
-}  // namespace esphome::tezzera
+}  // namespace esphome::hang_tez

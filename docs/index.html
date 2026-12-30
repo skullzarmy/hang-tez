@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Display Tezos FA2 and FA1.2 artwork from wallets or contracts on any Tessera Home Assistant display, with smart sorting, random shuffle, detail cards, and a standby gallery screensaver.">
-  <link rel="canonical" href="https://skullzarmy.github.io/tezzera/">
+  <link rel="canonical" href="https://skullzarmy.github.io/hang-tez/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Tezzera">
-  <meta property="og:title" content="Tezzera — Tezos Art Plugin for Tessera">
+  <meta property="og:site_name" content="Hang Tez">
+  <meta property="og:title" content="Hang Tez | Tezos Art Plugin for Tessera">
   <meta property="og:description" content="Curated FA2 and FA1.2 Tezos art frame for Tessera ESP32 Home Assistant screens.">
-  <meta property="og:url" content="https://skullzarmy.github.io/tezzera/">
-  <meta property="og:image" content="https://skullzarmy.github.io/tezzera/store.png">
+  <meta property="og:url" content="https://skullzarmy.github.io/hang-tez/">
+  <meta property="og:image" content="https://skullzarmy.github.io/hang-tez/store.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tezzera — Tezos Art Plugin for Tessera">
+  <meta name="twitter:title" content="Hang Tez | Tezos Art Plugin for Tessera">
   <meta name="twitter:description" content="Curated FA2 and FA1.2 Tezos art frame for Tessera ESP32 Home Assistant screens.">
-  <meta name="twitter:image" content="https://skullzarmy.github.io/tezzera/store.png">
-  <title>Tezzera — Tezos Art Plugin for Tessera</title>
+  <meta name="twitter:image" content="https://skullzarmy.github.io/hang-tez/store.png">
+  <title>Hang Tez | Tezos Art Plugin for Tessera</title>
   <link rel="icon" type="image/svg+xml" href="./logo.svg">
   <link rel="stylesheet" href="./styles.css">
   <script src="./app.js" defer></script>
@@ -28,9 +28,9 @@
       <div class="brand-group">
         <a class="brand" href="./" aria-current="page">
           <img class="brand-logo" src="./logo.svg" alt="" width="30" height="30" aria-hidden="true">
-          <span class="brand-name">Tezzera</span>
+          <span class="brand-name">Hang Tez</span>
         </a>
-        <span class="version-pill">v0.5.0</span>
+        <span class="version-pill">v0.6.0</span>
       </div>
       <nav class="site-nav" aria-label="Primary">
         <button
@@ -50,7 +50,7 @@
           <li><a href="#features">Features</a></li>
           <li><a href="#gallery">Gallery</a></li>
           <li><a href="#privacy">Privacy</a></li>
-          <li><a href="https://github.com/skullzarmy/tezzera" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://github.com/skullzarmy/hang-tez" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
       </nav>
     </div>
@@ -61,7 +61,7 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Standalone Tessera Plugin · Plugin API 0.31</p>
-          <h1>Tezos art on every Tessera screen.</h1>
+          <h1>Hang your Tezos art on every Tessera screen.</h1>
           <p class="lead">
             Follow one or more Tezos wallets (<code>tz1</code>–<code>tz4</code>) or FA2/FA1.2 contracts (<code>KT1</code>)
             with smart sorting, Fisher-Yates random shuffle, uncropped detail cards, and a dark standby gallery screensaver.
@@ -69,7 +69,7 @@
           <div class="cta-row">
             <a class="btn btn-primary" href="#install">Add to Home Assistant</a>
             <a class="btn btn-secondary" href="./guide/">Beginner Setup Guide</a>
-            <a class="btn btn-secondary" href="https://github.com/skullzarmy/tezzera" target="_blank" rel="noopener noreferrer">View Source</a>
+            <a class="btn btn-secondary" href="https://github.com/skullzarmy/hang-tez" target="_blank" rel="noopener noreferrer">View Source</a>
           </div>
           <p class="hero-meta">
             Zero companion integration required · Read-only TzKT + hack.tez + aleatory.art + Objkt CDN · MIT Licensed
@@ -79,7 +79,7 @@
         <figure class="hero-media">
           <img
             src="./store.png"
-            alt="Tezzera running on a 10-inch panel, a 4-inch square display showing Artwork Details, and a 2.8-inch CYD metadata placard"
+            alt="Hang Tez running on a 10-inch panel, a 4-inch square display showing Artwork Details, and a 2.8-inch CYD metadata placard"
             width="1280"
             height="720"
             fetchpriority="high">
@@ -91,13 +91,13 @@
       <div class="container">
         <div class="section-head">
           <h2>Add to Home Assistant</h2>
-          <p>Use these official Home Assistant links to install Tessera, add Tezzera, and manage its controls.</p>
+          <p>Use these official Home Assistant links to install Tessera, add Hang Tez, and manage its controls.</p>
         </div>
 
         <aside class="guide-banner" aria-label="Beginner setup guide">
           <div>
             <strong>New to Tessera?</strong>
-            <p>Already have Home Assistant running? Start with our step-by-step guide to buying and flashing your first ~$30 4-inch ESP32-S3 screen for Tezzera.</p>
+            <p>Already have Home Assistant running? Start with our step-by-step guide to buying and flashing your first ~$30 4-inch ESP32-S3 screen for Hang Tez.</p>
           </div>
           <a class="btn btn-primary" href="./guide/">Read the Setup Guide →</a>
         </aside>
@@ -144,14 +144,14 @@
 
           <li class="step-card">
             <span class="step-num">2</span>
-            <h3>Add Tezzera by link</h3>
+            <h3>Add Hang Tez by link</h3>
             <p>
-              In the Tessera app, open <strong>Plugins → Add with a link</strong>, paste this repository URL, add Tezzera to your screen, and build the firmware.
+              In the Tessera app, open <strong>Plugins → Add with a link</strong>, paste this repository URL, add Hang Tez to your screen, and build the firmware.
             </p>
             <div class="copy-row">
-              <code id="repo-url">https://github.com/skullzarmy/tezzera</code>
+              <code id="repo-url">https://github.com/skullzarmy/hang-tez</code>
               <span class="copy">
-                <button type="button" class="copy-button" command="--copy" commandfor="repo-url" aria-label="Copy Tezzera repository URL">
+                <button type="button" class="copy-button" command="--copy" commandfor="repo-url" aria-label="Copy Hang Tez repository URL">
                   <svg class="icon-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
                     <path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/>
                   </svg>
@@ -182,7 +182,7 @@
               <a href="https://my.home-assistant.io/redirect/automations/" target="_blank" rel="noopener noreferrer">Home Assistant Automations</a>.
             </p>
             <div class="copy-row">
-              <code id="local-path">/config/tessera-plugins/tezzera/</code>
+              <code id="local-path">/config/tessera-plugins/hang_tez/</code>
               <span class="copy">
                 <button type="button" class="copy-button" command="--copy" commandfor="local-path" aria-label="Copy local Home Assistant plugin folder path">
                   <svg class="icon-copy" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -299,7 +299,7 @@
         <div>
           <h2>Privacy &amp; verification</h2>
           <p>
-            Tezzera performs read-only requests through the Tessera app to four public endpoints:
+            Hang Tez performs read-only requests through the Tessera app to four public endpoints:
             <code>api.tzkt.io</code> (public wallet/contract FA token metadata, TZIP-21 formats, and fallback account aliases),
             <code>hacktez.com</code> (read-only wallet-to-domain reverse resolution for <code>.tez</code> and <code>.hack.tez</code> names),
             <code>aleatory.art</code> (direct thumbnails for Aleatory <code>ALEA</code> tokens), and
@@ -319,11 +319,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>Tezzera · MIT License · Copyright © 2026 <a href="https://github.com/skullzarmy" target="_blank" rel="noopener noreferrer">skullzarmy</a></p>
+      <p>Hang Tez · MIT License · Copyright © 2026 <a href="https://github.com/skullzarmy" target="_blank" rel="noopener noreferrer">skullzarmy</a></p>
       <nav class="footer-nav" aria-label="Footer">
         <a href="./guide/">Setup Guide</a>
-        <a href="https://github.com/skullzarmy/tezzera/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
-        <a href="https://github.com/skullzarmy/tezzera/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="https://github.com/skullzarmy/hang-tez/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+        <a href="https://github.com/skullzarmy/hang-tez/issues" target="_blank" rel="noopener noreferrer">Issues</a>
         <a href="https://github.com/MaxGramser/tessera-plugins" target="_blank" rel="noopener noreferrer">Tessera Plugins</a>
       </nav>
     </div>

@@ -4,9 +4,9 @@
 #include <string>
 #include <vector>
 
-#include "../components/tezzera/tezzera_model.h"
+#include "../components/hang_tez/hang_tez_model.h"
 
-using namespace esphome::tezzera;
+using namespace esphome::hang_tez;
 
 static Artwork make_art(const char *contract, const char *token_id, const char *title,
                         const char *std_name, const char *mime0, const char *mime1,
@@ -489,6 +489,6 @@ int main() {
   test_aleatory_support();
   test_clock_overlay_helpers();
   test_memory_timeouts_and_status();
-  std::puts("test_tezzera_model: ALL PASSED");
+  std::puts("test_hang_tez_model: ALL PASSED");
   return 0;
 }
